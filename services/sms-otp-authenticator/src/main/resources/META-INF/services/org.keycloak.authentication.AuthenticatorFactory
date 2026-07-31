@@ -1,0 +1,2 @@
+uz.uzcloud.keycloak.smsauth.SmsOtpAuthenticatorFactory
+uz.uzcloud.keycloak.smsauth.SmsLoginAuthenticatorFactory

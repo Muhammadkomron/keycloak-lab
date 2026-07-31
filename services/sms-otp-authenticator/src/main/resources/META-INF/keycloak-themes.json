@@ -1,0 +1,8 @@
+{
+  "themes": [
+    {
+      "name": "sms-otp",
+      "types": ["login"]
+    }
+  ]
+}
