@@ -1,0 +1,6 @@
+.idea/
+/.env
+**/target/
+*.class
+__pycache__/
+*.pyc
