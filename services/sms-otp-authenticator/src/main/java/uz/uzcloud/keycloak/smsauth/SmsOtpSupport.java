@@ -19,6 +19,15 @@ final class SmsOtpSupport {
     static final String CONFIG_FROM = "smsFrom";
     static final String CONFIG_OTP_LENGTH = "otpLength";
     static final String CONFIG_OTP_TTL_SECONDS = "otpTtlSeconds";
+    static final String CONFIG_ALLOWED_PREFIXES = "allowedPrefixes";
+
+    /**
+     * Uzmobile operator codes: 77 and 99 are its GSM ranges, 95 its CDMA one
+     * (goldenpages.uz/en/cellular). For contrast, the codes this keeps out are
+     * Beeline 90/91/92, Ucell 93/94/50, Mobiuz 87/88/97, Perfectum 98/80, Humans 33.
+     * Still a configurable field, since operators do get new ranges allocated.
+     */
+    static final String DEFAULT_ALLOWED_PREFIXES = "77,95,99";
 
     static final String PHONE_NUMBER_ATTRIBUTE = "phoneNumber";
 
@@ -41,7 +50,11 @@ final class SmsOtpSupport {
                 property(CONFIG_OTP_LENGTH, "OTP Length", "Number of digits in the generated code.",
                         ProviderConfigProperty.STRING_TYPE, "6"),
                 property(CONFIG_OTP_TTL_SECONDS, "OTP TTL (seconds)", "How long a generated code remains valid.",
-                        ProviderConfigProperty.STRING_TYPE, "300")
+                        ProviderConfigProperty.STRING_TYPE, "300"),
+                property(CONFIG_ALLOWED_PREFIXES, "Allowed Operator Prefixes",
+                        "Comma-separated two-digit operator codes allowed to log in. Uzmobile is "
+                                + "77 and 99 (GSM) plus 95 (CDMA). Leave blank to accept any Uzbek mobile number.",
+                        ProviderConfigProperty.STRING_TYPE, DEFAULT_ALLOWED_PREFIXES)
         );
     }
 

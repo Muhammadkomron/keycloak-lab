@@ -53,11 +53,24 @@ public class SmsLoginAuthenticator implements Authenticator {
         String phone = formData.getFirst("phone");
         // Stored phoneNumber attributes are digits-only; normalize submitted input
         // the same way so "+998 99 870 51 91" matches a stored "998998705191".
-        String normalizedPhone = phone == null ? "" : phone.replaceAll("[^0-9]", "");
+        String normalizedPhone = PhoneNumbers.normalize(phone);
 
-        if (normalizedPhone.isEmpty()) {
+        if (normalizedPhone == null) {
             context.challenge(context.form()
                     .setError("smsLoginPhoneRequired")
+                    .createForm("login-sms-phone.ftl"));
+            return;
+        }
+
+        Map<String, String> config = configOf(context);
+        String allowedPrefixes = SmsOtpSupport.configValue(
+                config, SmsOtpSupport.CONFIG_ALLOWED_PREFIXES, "SMS_ALLOWED_PREFIXES",
+                SmsOtpSupport.DEFAULT_ALLOWED_PREFIXES);
+        if (!PhoneNumbers.prefixAllowed(normalizedPhone, allowedPrefixes)) {
+            LOG.warnf("Operator code %s is not in the allowed list (%s)",
+                    PhoneNumbers.operatorCode(normalizedPhone), allowedPrefixes);
+            context.challenge(context.form()
+                    .setError("smsLoginPrefixNotAllowed")
                     .createForm("login-sms-phone.ftl"));
             return;
         }
