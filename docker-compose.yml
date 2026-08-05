@@ -1,6 +1,6 @@
 services:
   keycloak:
-    image: quay.io/keycloak/keycloak:26.0
+    image: quay.io/keycloak/keycloak:26.5.4
     command: start-dev
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME:-admin}
@@ -10,7 +10,37 @@ services:
       SMS_GATEWAY_PASSWORD: ${SMS_GATEWAY_PASSWORD:-}
       SMS_GATEWAY_SMSC: ${SMS_GATEWAY_SMSC:-smsc1}
       SMS_GATEWAY_FROM: ${SMS_GATEWAY_FROM:-6100}
+      TFACE_URL: ${TFACE_URL:-}
+      TFACE_USERNAME: ${TFACE_USERNAME:-}
+      TFACE_PASSWORD: ${TFACE_PASSWORD:-}
+      TFACE_PHOTO_FIELD: ${TFACE_PHOTO_FIELD:-photo}
     ports:
+      # 8080 as well as 8180, so "http://keycloak:8080" resolves the same from the
+      # browser (via a "127.0.0.1 keycloak" hosts entry) and from the nextcloud
+      # container -- OIDC needs one issuer URL that works on both sides.
       - "8180:8080"
+      - "8080:8080"
     volumes:
       - ./services/sms-otp-authenticator/target/sms-otp-authenticator-1.0.0.jar:/opt/keycloak/providers/sms-otp-authenticator.jar
+      - ./services/tface-authenticator/target/tface-authenticator-1.0.0.jar:/opt/keycloak/providers/tface-authenticator.jar
+      # Keeps the dev H2 database (realms, clients, users) across container recreates.
+      - keycloak-data:/opt/keycloak/data
+
+  nextcloud:
+    # Via Google's Docker Hub mirror -- registry-1.docker.io times out from here.
+    image: mirror.gcr.io/library/nextcloud:30-apache
+    environment:
+      # SQLite, no separate DB container -- this is a throwaway login test.
+      # SQLITE_DATABASE is what makes the entrypoint run the install unattended.
+      SQLITE_DATABASE: nextcloud
+      NEXTCLOUD_ADMIN_USER: ${NEXTCLOUD_ADMIN_USER:-admin}
+      NEXTCLOUD_ADMIN_PASSWORD: ${NEXTCLOUD_ADMIN_PASSWORD:-admin}
+      NEXTCLOUD_TRUSTED_DOMAINS: localhost
+    ports:
+      - "8081:80"
+    volumes:
+      - nextcloud-data:/var/www/html
+
+volumes:
+  keycloak-data:
+  nextcloud-data:

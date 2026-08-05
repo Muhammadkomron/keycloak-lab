@@ -1,0 +1,385 @@
+/*
+ * Uztelecom-flavoured skin for the Keycloak login pages, matching the look of
+ * auth-gate.uztelecom.uz: near-black background with two soft radial glows, a
+ * translucent card, roomy dark inputs and a full-width blue button.
+ *
+ * The tokens below are lifted verbatim from that theme's custom.v7.css, so the
+ * two stay in step. Its selectors could not be reused: auth-gate runs the
+ * PatternFly v5 markup (.pf-v5-c-*), this theme inherits the older keycloak
+ * theme with PatternFly v4 (.pf-c-*) plus Bootstrap-era class names.
+ *
+ * Loaded after the stock css/login.css (see theme.properties). Two traps worth
+ * remembering: patternfly-additions.min.css styles the card as
+ * `.login-pf-page .card-pf`, so a bare `.card-pf` rule loses on specificity;
+ * and inline style attributes in a template beat everything here.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+    --uz-bg: #060c11;
+    --uz-grad-1: #042234;
+    --uz-grad-2: #061c31;
+    --uz-card: rgba(16, 23, 28, 0.60);
+    --uz-card-brd: rgba(255, 255, 255, 0.08);
+    --uz-title: #f2f3f6;
+    --uz-label: #a7b0bc;
+    --uz-input: #0a1016;
+    --uz-input-brd: rgba(255, 255, 255, 0.09);
+    --uz-input-text: #eef0f3;
+    --uz-input-foc: #0089ca;
+    --uz-input-foc-bg: #0c151c;
+    --uz-placeholder: #6e7885;
+    --uz-accent: #0079c4;
+    --uz-accent-hov: #0089d5;
+    --uz-error: #ea6a64;
+    --uz-footer: #6a7581;
+    --uz-radius: 12px;
+}
+
+.login-pf body,
+body {
+    background:
+        radial-gradient(1200px 800px at 15% 10%, var(--uz-grad-1) 0%, transparent 60%),
+        radial-gradient(1000px 700px at 90% 90%, var(--uz-grad-2) 0%, transparent 55%),
+        var(--uz-bg);
+    background-attachment: fixed;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--uz-input-text);
+}
+
+.login-pf-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 16px 56px;
+    position: relative;
+}
+
+/* The wordmark replaces the realm display name: same slot, no template edit. */
+.login-pf-page .login-pf-page-header {
+    margin-bottom: 34px;
+}
+
+#kc-header-wrapper {
+    height: 44px;
+    padding: 0;
+    font-size: 0;
+    color: transparent;
+    background: url('../img/logo.svg') no-repeat center;
+    background-size: contain;
+}
+
+.login-pf-page .card-pf {
+    background: var(--uz-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--uz-card-brd);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    padding: 36px 40px 40px;
+    margin-bottom: 0;
+}
+
+#kc-page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--uz-title);
+    text-align: left;
+    margin: 0 0 28px;
+    letter-spacing: -0.01em;
+}
+
+.login-pf-header {
+    margin-bottom: 0;
+}
+
+/* The stock theme bleeds form groups past the card padding with a -20px
+   margin; undo it so fields line up with the title. */
+.login-pf-page .form-group {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.login-pf-page .form-group + .form-group {
+    margin-top: 20px;
+}
+
+.login-pf-page .pf-c-form__label,
+.control-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--uz-label);
+    margin-bottom: 8px;
+}
+
+.login-pf-page .pf-c-form-control,
+.login-pf-page .form-control,
+input[type="text"],
+input[type="tel"],
+input[type="password"],
+input[type="email"] {
+    height: 52px;
+    width: 100%;
+    padding: 0 16px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--uz-input-text);
+    background: var(--uz-input);
+    border: 1px solid var(--uz-input-brd);
+    border-radius: var(--uz-radius);
+    box-shadow: none;
+}
+
+.login-pf-page .pf-c-form-control::placeholder,
+.login-pf-page .form-control::placeholder {
+    color: var(--uz-placeholder);
+}
+
+.login-pf-page .pf-c-form-control:focus,
+.login-pf-page .form-control:focus {
+    border-color: var(--uz-input-foc);
+    background: var(--uz-input-foc-bg);
+    box-shadow: none;
+    outline: none;
+}
+
+/* PatternFly v4 drives button radius from a custom property, so setting that
+   is cleaner than chasing every state selector. */
+.login-pf-page {
+    --pf-c-button--BorderRadius: var(--uz-radius);
+}
+
+.login-pf-page .pf-c-button,
+.login-pf-page .btn {
+    height: 52px;
+    padding: 0 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--uz-radius);
+    box-shadow: none;
+    transition: background-color 0.15s ease;
+}
+
+.login-pf-page .pf-c-button.pf-m-primary,
+.login-pf-page .btn-primary {
+    width: 100%;
+    margin-top: 8px;
+    background: var(--uz-accent);
+    color: #ffffff;
+}
+
+.login-pf-page .pf-c-button.pf-m-primary:hover,
+.login-pf-page .pf-c-button.pf-m-primary:focus,
+.login-pf-page .btn-primary:hover {
+    background: var(--uz-accent-hov);
+    color: #ffffff;
+}
+
+.login-pf-page .pf-c-button.pf-m-secondary,
+.login-pf-page .btn-default {
+    background: transparent;
+    color: var(--uz-input-text);
+    border: 1px solid var(--uz-input-brd);
+}
+
+.login-pf-page .pf-c-button.pf-m-secondary:hover,
+.login-pf-page .btn-default:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--uz-input-text);
+}
+
+.login-pf-page .pf-m-block,
+.login-pf-page .btn-block {
+    width: 100%;
+}
+
+a {
+    color: var(--uz-accent);
+}
+
+a:hover {
+    color: var(--uz-accent-hov);
+}
+
+/* Feedback: flat tinted strip instead of PatternFly's bordered alert. */
+.alert,
+.pf-c-alert {
+    border: none;
+    border-radius: var(--uz-radius);
+    padding: 13px 15px;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+.alert-error,
+.alert-danger {
+    background: rgba(234, 106, 100, 0.10);
+    color: var(--uz-error);
+}
+
+.alert-warning {
+    background: rgba(234, 106, 100, 0.10);
+    color: var(--uz-error);
+}
+
+.alert-success,
+.alert-info {
+    background: rgba(0, 121, 196, 0.12);
+    color: #6fc0f0;
+}
+
+#kc-content-wrapper .instruction,
+#kc-info-message {
+    font-size: 14px;
+    color: var(--uz-label);
+}
+
+/* Footer line, matching auth-gate. Decorative only -- it sits outside the
+   translated templates, so keep it to the legal notice and nothing actionable. */
+.login-pf-page::after {
+    content: '© 2026 АК «Узбектелеком». Все услуги лицензированы.';
+    display: block;
+    margin-top: 26px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--uz-footer);
+}
+
+/* "Try Another Way" and the credential picker it opens. */
+#kc-select-try-another-way-form {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#kc-select-try-another-way-form a {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Each option is a <button> laid out as icon | text | spacer | arrow. Chrome
+   won't let flex children inside a <button> grow, so the spacer stays at zero
+   and the arrow lands mid-description -- drop both and centre icon + text. */
+.select-auth-box-parent {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    background: var(--uz-input);
+    border: 1px solid var(--uz-input-brd);
+    border-radius: var(--uz-radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.select-auth-box-parent > .pf-m-fill,
+.select-auth-box-arrow {
+    display: none;
+}
+
+.select-auth-box-parent:hover {
+    border-color: var(--uz-input-foc);
+    background: var(--uz-input-foc-bg);
+}
+
+.select-auth-box-icon {
+    flex: 0 0 auto;
+}
+
+.select-auth-box-icon .fa {
+    color: var(--uz-accent);
+    font-size: 20px;
+}
+
+.select-auth-box-headline {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--uz-title);
+}
+
+.select-auth-box-desc {
+    font-size: 13px;
+    color: var(--uz-label);
+}
+
+/* Face capture page. Presentation lives here, not in inline style attributes --
+   those would win over this sheet. */
+#tface-capture-area {
+    text-align: center;
+}
+
+#tface-canvas {
+    display: none;
+}
+
+/* Portrait oval: the stream is landscape, so object-fit crops it to the frame
+   instead of letterboxing. border-radius clips <video> content in browsers, and
+   the ring is an outer box-shadow so it follows the curve. */
+#tface-video {
+    display: block;
+    width: 220px;
+    max-width: 72%;
+    aspect-ratio: 3 / 4;
+    margin: 0 auto;
+    object-fit: cover;
+    border-radius: 50%;
+    background: var(--uz-input);
+    box-shadow: 0 0 0 1px var(--uz-input-brd);
+}
+
+#tface-hint {
+    margin: 18px 0 0;
+    font-size: 14px;
+    color: var(--uz-label);
+}
+
+#tface-file {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--uz-label);
+}
+
+#tface-file::file-selector-button {
+    height: 44px;
+    padding: 0 18px;
+    margin-right: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--uz-accent);
+    border: none;
+    border-radius: var(--uz-radius);
+    cursor: pointer;
+}
+
+#tface-file::file-selector-button:hover {
+    background: var(--uz-accent-hov);
+}
+
+#tface-capture:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+@media (max-width: 480px) {
+    .login-pf-page .card-pf {
+        padding: 28px 22px 30px;
+    }
+
+    .login-pf-page {
+        padding: 16px 12px 44px;
+    }
+
+    #kc-page-title {
+        font-size: 22px;
+    }
+}
