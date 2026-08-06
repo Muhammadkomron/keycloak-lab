@@ -18,8 +18,7 @@
           "requirement": "ALTERNATIVE",
           "priority": 0,
           "autheticatorFlow": false,
-          "userSetupAllowed": false,
-          "authenticatorConfig": "tface"
+          "userSetupAllowed": false
         },
         {
           "authenticator": "sms-login-authenticator",
@@ -30,14 +29,6 @@
           "userSetupAllowed": false
         }
       ]
-    }
-  ],
-  "authenticatorConfig": [
-    {
-      "alias": "tface",
-      "config": {
-        "tfaceUrl": "http://tface-mock:9000/verify"
-      }
     }
   ],
   "components": {

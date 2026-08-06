@@ -35,8 +35,9 @@ One-time host setup:
 
 in `/etc/hosts` — OIDC needs one issuer URL that resolves the same from your browser
 and from inside the `nextcloud` container, and `keycloak:8080` is published on both
-sides. (On a server that talks to the real TFace, you also need
-`172.17.6.127 tface.utc.uz`; locally the mock below stands in for it.)
+sides. (On a server that talks to TFace, you also need `172.17.6.127 tface.utc.uz`,
+and that server's public IP has to be allowlisted on the TFace side — without it
+every call comes back 403 before the frame is even looked at.)
 
 Then:
 
@@ -53,12 +54,10 @@ Nextcloud: http://localhost:8081.
 
 ### Face login into Nextcloud
 
-The real TFace service is only reachable from inside the network, so run the stand-in
-locally — leave it running in its own terminal:
-
-```bash
-python3 scripts/tface_mock.py --pinfl 50905016450010
-```
+Face login always calls TFace for real, so `.env` needs working `TFACE_*` credentials
+and the host has to reach `tface.utc.uz`. The PINFL the service answers with is what
+picks the Keycloak user, so the test user's `pinfl` attribute has to be the PINFL of
+whoever stands in front of the camera.
 
 Provision the realm, the Nextcloud OIDC client, the login flow and a test user
 (`--login` picks the flow: `sms`, `face`, `sms+face`, or `either` for a user-picked

@@ -1,7 +1,8 @@
 #!/bin/bash
 # Drive the whole Nextcloud -> Keycloak -> face login -> Nextcloud chain without a
-# webcam, so the flow can be checked from a terminal. Point it at the tface mock
-# (scripts/tface_mock.py) unless you really want to burn a real recognition call.
+# webcam, so the flow can be checked from a terminal. Every run spends a real TFace
+# recognition call. The frame below is a blank pixel, which only exercises the
+# plumbing -- swap in a real photo to get as far as a matched user.
 #
 # Usage: bash scripts/test_face_login.sh
 set -u
@@ -24,7 +25,7 @@ action=$(grep -o 'action="[^"]*login-actions/authenticate[^"]*"' "$DIR/login.htm
 echo "2. submit a frame"
 python3 -c "
 import base64, urllib.parse
-# Smallest valid JPEG -- the mock ignores the pixels.
+# Smallest valid JPEG -- TFace answers 400 'No face data detected.' for it.
 jpeg = base64.b64decode('/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AKp//2Q==')
 print(urllib.parse.urlencode({'photo': 'data:image/jpeg;base64,' + base64.b64encode(jpeg).decode()}))
 " > "$DIR/post.txt"
