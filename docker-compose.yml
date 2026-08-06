@@ -14,6 +14,10 @@ services:
       TFACE_USERNAME: ${TFACE_USERNAME:-}
       TFACE_PASSWORD: ${TFACE_PASSWORD:-}
       TFACE_PHOTO_FIELD: ${TFACE_PHOTO_FIELD:-photo}
+      EIMZO_SERVER_URL: ${EIMZO_SERVER_URL:-}
+      EIMZO_SITE_HOST: ${EIMZO_SITE_HOST:-}
+      EIMZO_API_KEYS: ${EIMZO_API_KEYS:-}
+      EIMZO_ALLOW_UNVERIFIED: ${EIMZO_ALLOW_UNVERIFIED:-false}
     ports:
       # 8080 as well as 8180, so "http://keycloak:8080" resolves the same from the
       # browser (via a "127.0.0.1 keycloak" hosts entry) and from the nextcloud
@@ -23,6 +27,7 @@ services:
     volumes:
       - ./services/sms-otp-authenticator/target/sms-otp-authenticator-1.0.0.jar:/opt/keycloak/providers/sms-otp-authenticator.jar
       - ./services/tface-authenticator/target/tface-authenticator-1.0.0.jar:/opt/keycloak/providers/tface-authenticator.jar
+      - ./services/eimzo-authenticator/target/eimzo-authenticator-1.0.0.jar:/opt/keycloak/providers/eimzo-authenticator.jar
       # Keeps the dev H2 database (realms, clients, users) across container recreates.
       - keycloak-data:/opt/keycloak/data
 

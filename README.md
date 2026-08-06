@@ -24,6 +24,8 @@ Lab for Keycloak customizations and the tooling around them.
 - [`services/tface-authenticator`](services/tface-authenticator/README.md) —
   Keycloak custom Authenticator SPI that verifies a camera frame against the
   TFace face recognition service, and logs the matched person in.
+- `services/eimzo-authenticator` — Keycloak custom Authenticator SPI that signs a
+  challenge with the user's E-IMZO key and verifies it through E-IMZO-SERVER.
 
 ## Local testing
 
